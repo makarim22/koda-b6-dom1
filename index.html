@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Conversion</title>
+</head>
+<body>
+    <div>
+        <input type="number" id="celsius" placeholder="Celcius">
+        <button onclick="convertTemp();">Convert</button>
+    </div>
+
+     <div>
+        <p>Nilai Konversi kedalam Reamur: <span id="reamur"></span></p>
+        <p>Nilai konversi kedalam Kelvin: <span id="kelvin"></span></p>
+        <p>Nilai konversi kedalam Fahrenheit: <span id="fahrenheit"></span></p>
+    </div>
+    <script>
+
+            const convertTemp = () => {
+            const tempCelcius = document.getElementById("celsius").value;
+            const toReamurs = (tempCelcius * 4) / 5;
+            const toKelvin = parseFloat(tempCelcius) + 273.15; 
+            const toFahrenheit = tempCelcius * 1.8;
+            
+            document.getElementById("reamur").innerHTML = toReamurs.toFixed(2); 
+            document.getElementById("kelvin").innerHTML = toKelvin.toFixed(2); 
+            document.getElementById("fahrenheit").innerHTML = toFahrenheit.toFixed(2);
+        }
+    </script>
+</body>
+</html>
+
+
